@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Learning Dashboard</title>
+<style>
+:root {
+  --primary: #4b0082;
+  --secondary: #00bcd4;
+  --bg: #f4f6f8;
+  --text-color: #0b1b3a;
+  --caption-color: #333;
+  --shadow: rgba(0,0,0,0.1);
+}
+* { box-sizing: border-box; margin:0; padding:0; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; height: 100vh; background: var(--bg); color: var(--text-color); }
+/* Header */
+header { position: fixed; top: 0; left: 0; width: 100%; height: 70px; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; background: var(--primary); color: #fff; z-index: 100; box-shadow: 0 2px 8px var(--shadow); }
+header a { color: #fff; text-decoration: none; }
+.left-section { display:flex; align-items:center; gap:16px; }
+.logo img { width:45px; height:45px; border-radius:8px; cursor:pointer; }
+.home-btn { background: var(--secondary); border:none; padding:8px 16px; border-radius:20px; cursor:pointer; transition:0.3s; }
+.home-btn:hover { background:#028e9b; color:#fff; }
+.search-bar { flex:1; max-width:400px; margin:0 20px; }
+.search-bar input { width:100%; padding:8px 15px; border-radius:25px; border:2px solid var(--secondary); outline:none; background:rgba(255,255,255,0.15); color:#fff; font-size:14px; }
+.search-bar input::placeholder { color:#e0e0e0; }
+.right-section { display:flex; align-items:center; gap:16px; }
+.profile-pic { width:40px; height:40px; border-radius:50%; background:gray; cursor:pointer; object-fit:cover; border:2px solid #fff; transition:0.3s; }
+.profile-pic:hover { transform: scale(1.1); }
+.logout-btn { background:#e74c3c; border:none; padding:8px 16px; border-radius:20px; cursor:pointer; transition:0.3s; color:#fff; }
+.logout-btn:hover { background:#c0392b; }
+/* Sidebar */
+.sidebar { width:280px; padding:100px 20px 20px; background:#fff; display:flex; flex-direction:column; align-items:center; gap:40px; box-shadow:2px 0 12px var(--shadow); position:fixed; top:0; bottom:0; overflow:hidden; }
+.sidebar-block { display:flex; flex-direction:column; align-items:center; gap:12px; cursor:pointer; transition:0.3s; margin-top: 40px; }
+.sidebar-block img { width:250px; height:160px; border-radius:15px; object-fit:cover; box-shadow:0 4px 15px var(--shadow); }
+.sidebar-block:hover { transform: translateY(-5px); }
+/* Main Content */
+.content { margin-left:300px; padding:100px 30px 30px; flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:50px; }
+.scroller-container { position:relative; }
+.scroller { display:flex; gap:20px; overflow-x:auto; padding:20px 0; scroll-behavior:smooth; }
+.scroller::-webkit-scrollbar { display:none; }
+.card { flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:8px; transition:transform 0.3s; }
+.card img { width:250px; height:160px; border-radius:12px; object-fit:cover; transition:0.3s; cursor:pointer; }
+.card img:hover { transform: scale(1.05); box-shadow:0 6px 18px var(--shadow); }
+.caption { font-size:16px; font-weight:bold; color:var(--caption-color); text-align:center; }
+.nav-btn { position:absolute; top:50%; transform:translateY(-50%); background: var(--primary); border:none; color:#fff; font-size:24px; width:36px; height:36px; border-radius:50%; cursor:pointer; opacity:0.8; display:flex; align-items:center; justify-content:center; z-index:10; transition:0.3s; }
+.nav-btn:hover { background: var(--secondary); opacity:1; }
+.nav-btn.left { left:-18px; }
+.nav-btn.right { right:-18px; }
+@media(max-width:1200px){ .sidebar{width:220px;} .content{margin-left:240px;} .card img,.sidebar-block img{width:200px;height:130px;} }
+@media(max-width:768px){ body{flex-direction:column;} .sidebar{position:relative;width:100%;flex-direction:row;overflow-x:auto;padding:20px;} .sidebar-block{flex:0 0 auto;} .content{margin-left:0;padding:120px 20px 20px;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="left-section">
+    <div class="logo"><img src="images/b.png" alt="Logo"></div>
+    <button class="home-btn"><a href="mainpage.html">Home</a></button>
+  </div>
+  <div class="search-bar"><input type="text" placeholder="Search..."></div>
+  <div class="right-section">
+    <img class="profile-pic" src="images/default.png" alt="Profile">
+    <button class="logout-btn" onclick="window.location.href='logout.html'">Logout</button>
+  </div>
+</header>
+
+<div class="sidebar">
+  <div class="sidebar-block"><img src="images/math.png" alt="Maths"><div class="caption">MATHEMATICS</div></div>
+  <div class="sidebar-block"><img src="images/sci.png" alt="Science"><div class="caption">SCIENCE</div></div>
+</div>
+
+<div class="content">
+
+  <!-- Maths Row -->
+  <div class="scroller-container">
+    <button class="nav-btn left" id="btnLeft1">‹</button>
+    <div id="scroller1" class="scroller">
+      <div class="card"><a href="games/ballon pop.html"><img src="maths6/knownum.png"></a><div class="caption">Knowing Numbers</div></div>
+      <div class="card"><img src="maths6/whole.png"><div class="caption">Whole Numbers</div></div>
+      <div class="card"><img src="maths6/playnum.png"><div class="caption">Playing with Numbers</div></div>
+      <div class="card"><img src="maths6/bgi.png"><div class="caption">Basic Geometric Ideas</div></div>
+      <div class="card"><img src="maths6/ues.png"><div class="caption">Elementary Shapes</div></div>
+      <div class="card"><img src="maths6/INT.png"><div class="caption">Integers</div></div>
+      <div class="card"><img src="maths6/frac.png"><div class="caption">Fractions</div></div>
+      <div class="card"><img src="maths6/dec.png"><div class="caption">Decimals</div></div>
+      <div class="card"><img src="maths6/data.png"><div class="caption">Data Handling</div></div>
+      <div class="card"><img src="maths6/men.png"><div class="caption">Mensuration</div></div>
+      <div class="card"><img src="maths6/alg.png"><div class="caption">Algebra</div></div>
+      <div class="card"><img src="maths6/ratio.png"><div class="caption">Ratio and Proportion</div></div>
+      <div class="card"><img src="maths6/sym.png"><div class="caption">Symmetry</div></div>
+      <div class="card"><img src="maths6/prac.png"><div class="caption">Practical Geometry</div></div>
+    </div>
+    <button class="nav-btn right" id="btnRight1">›</button>
+  </div>
+
+  <!-- Science Row -->
+  <div class="scroller-container">
+    <button class="nav-btn left" id="btnLeft2">‹</button>
+    <div id="scroller2" class="scroller">
+      <div class="card"><a href="games/knifehit.html"><img src="science6/fwicf.png"></a><div class="caption">Food-Where does it come from?</div></div>
+      <div class="card"><img src="science6/cof.png"><div class="caption">Components of Food</div></div>
+      <div class="card"><img src="science6/fib.png"><div class="caption">Fibre to Fabric</div></div>
+      <div class="card"><img src="science6/sort.png"><div class="caption">Sorting materials to Group</div></div>
+      <div class="card"><img src="science6/sep.png"><div class="caption">Separation of Substances</div></div>
+      <div class="card"><img src="science6/chang.png"><div class="caption">Changes around Us</div></div>
+      <div class="card"><img src="science6/get.png"><div class="caption">Getting to Know Plants</div></div>
+      <div class="card"><img src="science6/body.png"><div class="caption">Body Movements</div></div>
+      <div class="card"><img src="science6/liv.png"><div class="caption">Living Organisms</div></div>
+      <div class="card"><img src="science6/mot.png"><div class="caption">Motion and Measurement of Distances</div></div>
+      <div class="card"><img src="science6/lit.png"><div class="caption">Light, Shadow, Reflections</div></div>
+      <div class="card"><img src="science6/ele.png"><div class="caption">Electricity and Circuits</div></div>
+      <div class="card"><img src="science6/mag.png"><div class="caption">Fun with Magnets</div></div>
+      <div class="card"><img src="science6/water.png"><div class="caption">Water</div></div>
+      <div class="card"><img src="science6/air.png"><div class="caption">Air Around Us</div></div>
+      <div class="card"><img src="science6/gigo.png"><div class="caption">Garbage In, Garbage Out</div></div>
+    </div>
+    <button class="nav-btn right" id="btnRight2">›</button>
+  </div>
+
+</div>
+
+<script>
+function setupScroller(scrollerId, leftBtnId, rightBtnId) {
+  const scroller = document.getElementById(scrollerId);
+  const btnLeft = document.getElementById(leftBtnId);
+  const btnRight = document.getElementById(rightBtnId);
+  const step = 270;
+  btnLeft.addEventListener("click", () => scroller.scrollBy({ left: -step, behavior: "smooth" }));
+  btnRight.addEventListener("click", () => scroller.scrollBy({ left: step, behavior: "smooth" }));
+}
+setupScroller("scroller1", "btnLeft1", "btnRight1");
+setupScroller("scroller2", "btnLeft2", "btnRight2");
+</script>
+
+</body>
+</html>

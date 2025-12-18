@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg,#6a11cb,#2575fc);
+      display: flex;justify-content: center;align-items: center;
+      height: 100vh;margin:0;
+    }
+    .profile-card {
+      background: white;padding: 30px;border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+      width: 350px;text-align: center;
+    }
+    .profile-card img {
+      width: 120px;height: 120px;border-radius: 50%;
+      object-fit: cover;margin-bottom: 15px;
+    }
+    .profile-card h2 {margin: 5px 0;}
+    .profile-card p {margin: 5px 0;color: #555;}
+    .btn-group {margin-top:20px;display:flex;justify-content:space-between;gap:10px;}
+    .btn {
+      flex:1;padding:10px;border:none;border-radius:6px;
+      cursor:pointer;font-size:14px;
+      background:linear-gradient(90deg,#2575fc,#6a11cb);
+      color:white;font-weight:600;transition:0.3s;
+    }
+    .btn:hover {opacity:0.9;}
+  </style>
+</head>
+<body>
+  <div class="profile-card">
+    <img id="profileImage" src="default.png" alt="Profile">
+    <h2 id="profileName">Profile Name</h2>
+    <p id="profileEmail">Email</p>
+    <p id="profileAge">Age</p>
+    <p id="profileClass">Class</p>
+
+    <div class="btn-group">
+      <button class="btn" onclick="window.location.href='mainpage.html'">Back</button>
+      <button class="btn" onclick="window.location.href='profileForm.html'">Edit</button>
+    </div>
+  </div>
+
+  <script>
+    const profileData = JSON.parse(localStorage.getItem('profileData') || '{}');
+    if(profileData.fullname) document.getElementById('profileName').textContent = profileData.fullname;
+    if(profileData.email) document.getElementById('profileEmail').textContent = "Email: " + profileData.email;
+    if(profileData.age) document.getElementById('profileAge').textContent = "Age: " + profileData.age;
+    if(profileData.studentClass) document.getElementById('profileClass').textContent = "Class: " + profileData.studentClass;
+    if(profileData.profilePic) document.getElementById('profileImage').src = profileData.profilePic;
+  </script>
+</body>
+</html>

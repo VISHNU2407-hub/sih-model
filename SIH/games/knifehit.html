@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knife Hit - Archery Version</title>
+<style>
+  body { margin:0; font-family: Arial, sans-serif; background: #0f172a; overflow:hidden; color:#fff; text-align:center;}
+  canvas { background: #0f172a; display:block; margin:0 auto; border-radius:10px; }
+  #overlay { position:absolute; inset:0; display:flex; justify-content:center; align-items:center; flex-direction:column; background: rgba(0,0,0,0.5);}
+  button { font-size:18px; padding:10px 20px; margin:5px; border:none; border-radius:10px; cursor:pointer; }
+  #scoreboard { position:absolute; top:10px; left:50%; transform:translateX(-50%); font-size:22px; font-weight:bold; }
+  #continueBtn { background: #fab1a0; }
+  #continueBtn:hover { background: #e17055; }
+</style>
+</head>
+<body>
+<div id="scoreboard">Score: 0 | Level: 1 | Knives: 7</div>
+<canvas id="game" width="500" height="700"></canvas>
+<div id="overlay">
+  <div style="font-size:28px; margin-bottom:15px;">🎯 Knife Hit Archery</div>
+  <button id="startBtn">▶️ Play Game</button>
+</div>
+
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const overlay = document.getElementById('overlay');
+const scoreboard = document.getElementById('scoreboard');
+const startBtn = document.getElementById('startBtn');
+
+let score = 0;
+let level = 1;
+let knivesLeft = 7;
+let knivesPerLevel = 7;
+let stuckKnives = [];
+let flyingKnives = [];
+let target = {x:250, y:250, radius:90, rotation:0, speed:0.03, dir:1};
+let gameRunning = false;
+
+// Check if game already played
+if(localStorage.getItem('knifeGamePlayed') === 'true'){
+    overlay.innerHTML = `<div style="font-size:28px; margin-bottom:15px;">⚠️ You already played this game!</div>
+                         <button id="continueBtn">➡️ Continue Learning</button>`;
+    document.getElementById("continueBtn").onclick = () => {
+        window.location.href='../6science/c-1e.html';
+    };
+} else {
+    startBtn.onclick = () => {
+        overlay.style.display = 'none';
+        startLevel();
+    }
+}
+
+// Throw Knife
+function throwKnife(){
+    if(!gameRunning || knivesLeft <=0) return;
+    flyingKnives.push({x:canvas.width/2, y:canvas.height-60, vy:-12});
+    knivesLeft--;
+    updateScoreboard();
+}
+
+// Input
+canvas.addEventListener('click', throwKnife);
+document.addEventListener('keydown', e=>{ if(e.code==='Space') throwKnife(); });
+
+function updateScoreboard(){
+    scoreboard.innerText = `Score: ${score} | Level: ${level} | Knives: ${knivesLeft}`;
+}
+
+function startLevel(){
+    gameRunning = true;
+    stuckKnives = [];
+    flyingKnives = [];
+    knivesLeft = knivesPerLevel;
+    updateScoreboard();
+    target.rotation = 0;
+    target.dir = Math.random() > 0.5 ? 1 : -1;
+    target.speed = 0.03 + level*0.005;
+    requestAnimationFrame(gameLoop);
+}
+
+// Draw Archery Board 🎯
+function drawArcheryBoard(){
+    const colors = ["#fff", "#000", "#00f", "#00f", "#f00", "#f00", "#ff0", "#ff0"]; 
+    let ringWidth = target.radius / colors.length;
+    for(let i=colors.length-1; i>=0; i--){
+        ctx.beginPath();
+        ctx.fillStyle = colors[i];
+        ctx.arc(0,0, ringWidth*(i+1), 0, Math.PI*2);
+        ctx.fill();
+    }
+}
+
+function gameLoop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    
+    // Draw target
+    ctx.save();
+    ctx.translate(target.x,target.y);
+    ctx.rotate(target.rotation);
+    drawArcheryBoard();
+
+    // Draw stuck knives
+    stuckKnives.forEach(k => {
+        ctx.save();
+        ctx.rotate(k.angle);
+        ctx.fillStyle = '#fff';
+        ctx.font = "32px Arial";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("⸸", 0, -target.radius - 20);
+        ctx.restore();
+    });
+    ctx.restore();
+
+    target.rotation += target.speed * target.dir;
+
+    for(let i=flyingKnives.length-1;i>=0;i--){
+        let k = flyingKnives[i];
+        k.y += k.vy;
+
+        ctx.fillStyle = '#fff';
+        ctx.font = "40px Arial";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("⸸", k.x, k.y);
+
+        let dx = k.x - target.x;
+        let dy = k.y - target.y;
+        let dist = Math.sqrt(dx*dx+dy*dy);
+        if(dist <= target.radius+14){
+            let ang = Math.atan2(dy,dx)-target.rotation;
+            ang = (ang + Math.PI*2) % (Math.PI*2);
+            let clash = stuckKnives.some(sk => Math.abs(sk.angle-ang)<Math.PI/18);
+
+            if(clash){
+                gameRunning = false;
+                overlay.style.display='flex';
+                overlay.innerHTML = `<div style="font-size:28px;margin-bottom:10px;">💥 Game Over</div>
+                                     <div style="margin-bottom:15px;">Score: ${score}</div>
+                                     <button id="replayBtn">🔄 Play Again</button>
+                                     <button id="continueBtn">➡️ Continue Learning</button>`;
+
+                document.getElementById("replayBtn").onclick = () => {
+                    localStorage.setItem('knifeGamePlayed','true'); // Lock game
+                    window.location.href='../6science/c-1e.html';
+                };
+                document.getElementById("continueBtn").onclick = () => {
+                    window.location.href='../6science/c-1e.html';
+                };
+                return;
+            } else {
+                stuckKnives.push({angle:ang});
+                flyingKnives.splice(i,1);
+                score++;
+                updateScoreboard();
+                if(stuckKnives.length >= knivesPerLevel){
+                    level++;
+                    knivesPerLevel +=1;
+                    setTimeout(startLevel, 500);
+                }
+            }
+        } else if(k.y<-30){
+            flyingKnives.splice(i,1);
+        }
+    }
+
+    ctx.fillStyle = '#fff';
+    ctx.font = "40px Arial";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("⸸", canvas.width/2, canvas.height-60);
+
+    if(gameRunning) requestAnimationFrame(gameLoop);
+}
+</script>
+</body>
+</html>

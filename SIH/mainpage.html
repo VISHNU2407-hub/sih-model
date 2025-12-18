@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Main Page</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#3b82f6;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,var(--bg), #0b1221 120%);
+      color:#e6eef8;
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:12px 24px;
+      border-bottom:1px solid rgba(255, 255, 255, 0.05);
+      background-color: #4b0082;
+    }
+    .left-section{display:flex;align-items:center;gap:16px;}
+    .logo img{
+      width:40px;height:40px;
+      object-fit:contain;
+      cursor:pointer;
+      border-radius:8px;
+    }
+    .home-btn{
+      background:var(--accent);border:none;
+      padding:8px 14px;border-radius:20px;
+      font-size:14px;cursor:pointer;color:#041027;
+    }
+    .search-bar{flex:1;max-width:400px;margin:0 20px;}
+    .search-bar input{
+      width:100%;padding:8px 15px;
+      border-radius:20px;border:2px solid cyan;
+      outline:none;background:rgba(255,255,255,0.08);
+      color:#e6eef8;
+    }
+    .right-section{display:flex;align-items:center;gap:16px;}
+    .profile-pic{
+      width:38px;height:38px;
+      border-radius:50%;
+      background:gray;
+      cursor:pointer;
+      object-fit: cover;
+    }
+    .logout-btn{
+      background:#e74c3c;border:none;
+      padding:8px 14px;border-radius:20px;
+      font-size:14px;color:white;cursor:pointer;
+    }
+    .container{
+      flex:1;display:grid;
+      grid-template-columns: 300px 1fr;
+      gap:24px;padding:24px;
+    }
+    main{
+      background:linear-gradient(180deg,var(--glass), rgba(255,255,255,0.02));
+      padding:18px;border-radius:12px;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+    }
+    .classes{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap:16px;
+    }
+    .card{
+      background:var(--card);border-radius:10px;
+      width:100%;height:180px;overflow:hidden;
+      box-shadow: 0 3px 8px rgba(2,6,23,0.5);
+      transition:transform .18s ease, box-shadow .18s ease;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 10px 28px rgba(2,6,23,0.65)}
+    .card img{width:100%;height:100%;object-fit:cover;display:block;transition: transform 0.3s ease;}
+    .card:hover img{transform: scale(1.05);}
+    .btn{
+      padding:10px;border-radius:8px;
+      font-size:14px;cursor:pointer;border:none;
+      background:var(--accent);color:#041027;font-weight:600;
+      display:block;width:100%;margin-top:6px;text-align:center;
+      text-decoration:none;transition:0.3s;
+    }
+    .btn:hover{background:#2563eb;}
+    aside{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:24px;border-radius:12px;min-height:220px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .aside-title{font-size:18px;margin:0 0 16px 0;}
+    .aside-menu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;}
+    .aside-menu li{padding:8px 0;cursor:pointer;font-size:16px;font-weight:500;color:#e6eef8;}
+    .aside-menu li:hover{color:#3b82f6;}
+    @media (max-width:960px){.container{grid-template-columns:1fr;}aside{order:1}main{order:2}}
+    a{text-decoration:none;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="left-section">
+      <div class="logo"><img src="images/b.png" alt="Website Logo"></div>
+      <button class="home-btn"><a href="mainpage.html">Home</a></button>
+    </div>
+    <div class="search-bar"><input type="text" placeholder="Search..."></div>
+    <div class="right-section">
+      <img class="profile-pic" id="headerProfilePic" src="images/default.png" alt="Profile">
+      <button class="logout-btn" onclick="window.location.href='logout.html'">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside>
+      <h2 class="aside-title">Menu</h2>
+      <ul class="aside-menu">
+        <a href="progress/progress.html"><li>Progress</li></a>
+        <a href="badges.html"><li>Achievements</li></a>
+        <a href="leaderboard.html"><li>Leaderboard</li></a>
+        <a href="offline/notes.html"><li>Notes</li></a>
+      </ul>
+    </aside>
+
+    <main>
+      <section class="classes">
+        <div><article class="card"><img src="images/6.png"></article><a href="6.html" class="btn">Start Learning →</a></div>
+        <div><article class="card"><img src="images/7.png"></article><a href="7.html" class="btn">Start Learning →</a></div>
+        <div><article class="card"><img src="images/8.png"></article><a href="8.html" class="btn">Start Learning →</a></div>
+        <div><article class="card"><img src="images/9.png"></article><a href="9.html" class="btn">Start Learning →</a></div>
+        <div><article class="card"><img src="images/10.png"></article><a href="10.html" class="btn">Start Learning →</a></div>
+        <div><article class="card"><img src="images/11.png"></article><a href="11.html" class="btn">Start Learning →</a></div>
+        <div><article class="card"><img src="images/12.png"></article><a href="12.html" class="btn">Start Learning →</a></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const profileData = JSON.parse(localStorage.getItem('profileData') || '{}');
+    const profilePicEl = document.getElementById('headerProfilePic');
+
+    if(profileData.profilePic){
+      profilePicEl.src = profileData.profilePic;
+    }
+
+    profilePicEl.addEventListener('click', () => {
+      window.location.href = 'profiledetails.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class 6 – Knowing the Numbers Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #008060;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #008060;
+    }
+    .question {
+      margin-bottom: 20px;
+      padding: 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      background: #f4f6f8;
+    }
+    .question h3 {
+      margin: 0 0 10px;
+      color: #333;
+    }
+    .option {
+      display: block;
+      margin: 5px 0;
+    }
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 25px;
+      font-size: 16px;
+      background: #008060;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #006c50;
+    }
+    .result {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .correct {
+      background: #d4edda;
+    }
+    .incorrect {
+      background: #f8d7da;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Quiz – Knowing the Numbers (Class 6 Maths – Chapter 1)</h1>
+  </header>
+
+  <div class="container">
+    <form id="quizForm">
+      <!-- Q1 -->
+      <div class="question" id="q1">
+        <h3>1. The smallest 6-digit number is:</h3>
+        <label class="option"><input type="radio" name="q1" value="99999"> 99,999</label>
+        <label class="option"><input type="radio" name="q1" value="100000"> 1,00,000</label>
+        <label class="option"><input type="radio" name="q1" value="111111"> 1,11,111</label>
+      </div>
+      <!-- Q2 -->
+      <div class="question" id="q2">
+        <h3>2. The greatest 4-digit number is:</h3>
+        <label class="option"><input type="radio" name="q2" value="9999"> 9,999</label>
+        <label class="option"><input type="radio" name="q2" value="999"> 999</label>
+        <label class="option"><input type="radio" name="q2" value="10000"> 10,000</label>
+      </div>
+      <!-- Q3 -->
+      <div class="question" id="q3">
+        <h3>3. The place value of 7 in 5,78,492 is:</h3>
+        <label class="option"><input type="radio" name="q3" value="70000"> 70,000</label>
+        <label class="option"><input type="radio" name="q3" value="7000"> 7,000</label>
+        <label class="option"><input type="radio" name="q3" value="700"> 700</label>
+      </div>
+      <!-- Q4 -->
+      <div class="question" id="q4">
+        <h3>4. What comes just after 99,999?</h3>
+        <label class="option"><input type="radio" name="q4" value="100000"> 1,00,000</label>
+        <label class="option"><input type="radio" name="q4" value="99998"> 99,998</label>
+        <label class="option"><input type="radio" name="q4" value="100001"> 1,00,001</label>
+      </div>
+      <!-- Q5 -->
+      <div class="question" id="q5">
+        <h3>5. The Roman numeral for 50 is:</h3>
+        <label class="option"><input type="radio" name="q5" value="L"> L</label>
+        <label class="option"><input type="radio" name="q5" value="X"> X</label>
+        <label class="option"><input type="radio" name="q5" value="C"> C</label>
+      </div>
+      <!-- Q6 -->
+      <div class="question" id="q6">
+        <h3>6. The number with 6 lakhs, 5 thousands, and 8 ones is:</h3>
+        <label class="option"><input type="radio" name="q6" value="605008"> 6,05,008</label>
+        <label class="option"><input type="radio" name="q6" value="600508"> 6,00,508</label>
+        <label class="option"><input type="radio" name="q6" value="600058"> 6,00,058</label>
+      </div>
+      <!-- Q7 -->
+      <div class="question" id="q7">
+        <h3>7. Which of the following is the greatest?</h3>
+        <label class="option"><input type="radio" name="q7" value="546700"> 5,46,700</label>
+        <label class="option"><input type="radio" name="q7" value="564700"> 5,64,700</label>
+        <label class="option"><input type="radio" name="q7" value="546070"> 5,46,070</label>
+      </div>
+      <!-- Q8 -->
+      <div class="question" id="q8">
+        <h3>8. How many 3-digit numbers are there?</h3>
+        <label class="option"><input type="radio" name="q8" value="900"> 900</label>
+        <label class="option"><input type="radio" name="q8" value="999"> 999</label>
+        <label class="option"><input type="radio" name="q8" value="1000"> 1000</label>
+      </div>
+      <!-- Q9 -->
+      <div class="question" id="q9">
+        <h3>9. The successor of 1,20,999 is:</h3>
+        <label class="option"><input type="radio" name="q9" value="121000"> 1,21,000</label>
+        <label class="option"><input type="radio" name="q9" value="120998"> 1,20,998</label>
+        <label class="option"><input type="radio" name="q9" value="120999"> 1,20,999</label>
+      </div>
+      <!-- Q10 -->
+      <div class="question" id="q10">
+        <h3>10. How many zeros are there in one crore?</h3>
+        <label class="option"><input type="radio" name="q10" value="7"> 7</label>
+        <label class="option"><input type="radio" name="q10" value="6"> 6</label>
+        <label class="option"><input type="radio" name="q10" value="8"> 8</label>
+      </div>
+
+      <button type="button" onclick="submitQuiz()">Submit Quiz</button>
+    </form>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const answers = {
+      q1: "100000",
+      q2: "9999",
+      q3: "70000",
+      q4: "100000",
+      q5: "L",
+      q6: "605008",
+      q7: "564700",
+      q8: "900",
+      q9: "121000",
+      q10: "7"
+    };
+
+    function submitQuiz() {
+      let score = 0;
+      const total = Object.keys(answers).length;
+
+      for (let q in answers) {
+        const questionDiv = document.getElementById(q);
+        const selected = document.querySelector(`input[name="${q}"]:checked`);
+        
+        if (selected) {
+          if (selected.value === answers[q]) {
+            score++;
+            questionDiv.classList.add("correct");
+            questionDiv.classList.remove("incorrect");
+          } else {
+            questionDiv.classList.add("incorrect");
+            questionDiv.classList.remove("correct");
+          }
+        } else {
+          questionDiv.classList.add("incorrect");
+        }
+      }
+
+      document.getElementById("result").innerText = 
+        `You scored ${score} out of ${total}`;
+
+      // --- Save Progress ---
+      let progress = JSON.parse(localStorage.getItem("progress") || "{}");
+
+      if (!progress.class6) progress.class6 = {};
+      if (!progress.class6.maths) progress.class6.maths = {};
+
+      if (!progress.class6.maths.ch1) {
+        progress.class6.maths.ch1 = {};
+      }
+
+      progress.class6.maths.ch1.done = true;
+      progress.class6.maths.ch1.score = score;
+      progress.class6.maths.ch1.total = total;
+
+      // --- Update Leaderboard Points ---
+      let currentPoints = parseInt(localStorage.getItem("points") || "0");
+      let quizPoints = score * 2;
+
+      // Only give points once
+      if (!progress.class6.maths.ch1.pointsAdded) {
+        currentPoints += quizPoints;
+        progress.class6.maths.ch1.pointsAdded = true; 
+        localStorage.setItem("points", currentPoints);
+      } else {
+        alert("⚠️ You already earned points for this chapter.");
+      }
+
+      localStorage.setItem("progress", JSON.stringify(progress));
+
+      // Redirect after 2 sec
+      setTimeout(() => {
+        window.location.href = "knownumh.html"; 
+      }, 2000);
+    }
+  </script>
+</body>
+</html>

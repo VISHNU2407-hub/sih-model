@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classes 6 to 12</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #e3f2fd, #f9f9f9);
+      color: #333;
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 10px 20px;
+      background-color: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background-color 0.2s;
+      display: inline-block;
+    }
+
+    .back-btn:hover {
+      background-color: #1e40af;
+    }
+
+    .classes-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .class-card {
+      background: #ffffff;
+      padding: 30px 20px;
+      border-radius: 15px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      color: #333;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .class-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .classes-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .classes-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../mainpage.html" class="back-btn">⬅ Back</a>
+
+  <h1>Classes 6 to 12</h1>
+  <div class="classes-container">
+    <a href="class6.html" class="class-card">Class 6</a>
+    <a href="#" class="class-card">Class 7</a>
+    <a href="#" class="class-card">Class 8</a>
+    <a href="#" class="class-card">Class 9</a>
+    <a href="#" class="class-card">Class 10</a>
+    <a href="#" class="class-card">Class 11</a>
+    <a href="#" class="class-card">Class 12</a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Overview</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe, #fef9c3);
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #222;
+      margin-top: 60px; /* space for back button */
+    }
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .class-block {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .class-block:hover {
+      transform: translateY(-4px);
+    }
+    .circle-container {
+      position: relative;
+      display: inline-block;
+      width: 120px;
+      height: 120px;
+      margin: 15px 0;
+    }
+    svg {
+      transform: rotate(-90deg);
+      width: 120px;
+      height: 120px;
+    }
+    .progress-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 18px;
+      font-weight: bold;
+      color: #111;
+    }
+    .chapter-info {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #444;
+    }
+    /* Back button */
+    #backBtn {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    #backBtn:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <!-- Back Button -->
+  <button id="backBtn" onclick="goBack()">⬅ Back</button>
+
+  <h1>Overall Progress (Classes 6–12)</h1>
+
+  <div class="class-grid">
+    <!-- Class 6 -->
+    <div class="class-block" onclick="location.href='class6-progress.html'">
+      <h2>Class 6</h2>
+      <div class="circle-container">
+        <svg>
+          <circle cx="60" cy="60" r="50" stroke="#e5e7eb" stroke-width="12" fill="none"/>
+          <circle id="class6Circle" cx="60" cy="60" r="50" stroke="#3b82f6" stroke-width="12" fill="none"
+            stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round"/>
+        </svg>
+        <div class="progress-text" id="class6Text">0%</div>
+      </div>
+      <div class="chapter-info" id="class6Info">0 completed & 30 uncompleted</div>
+    </div>
+
+    <!-- Class 7 -->
+    <div class="class-block">
+      <h2>Class 7</h2>
+      <div class="circle-container">
+        <svg>
+          <circle cx="60" cy="60" r="50" stroke="#e5e7eb" stroke-width="12" fill="none"/>
+          <circle id="class7Circle" cx="60" cy="60" r="50" stroke="#10b981" stroke-width="12" fill="none"
+            stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round"/>
+        </svg>
+        <div class="progress-text" id="class7Text">0%</div>
+      </div>
+      <div class="chapter-info" id="class7Info">0 completed & 0 uncompleted</div>
+    </div>
+
+    <!-- Class 8 -->
+    <div class="class-block">
+      <h2>Class 8</h2>
+      <div class="circle-container">
+        <svg>
+          <circle cx="60" cy="60" r="50" stroke="#e5e7eb" stroke-width="12" fill="none"/>
+          <circle id="class8Circle" cx="60" cy="60" r="50" stroke="#f59e0b" stroke-width="12" fill="none"
+            stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round"/>
+        </svg>
+        <div class="progress-text" id="class8Text">0%</div>
+      </div>
+      <div class="chapter-info" id="class8Info">0 completed & 0 uncompleted</div>
+    </div>
+
+    <!-- Class 9 -->
+    <div class="class-block">
+      <h2>Class 9</h2>
+      <div class="circle-container">
+        <svg>
+          <circle cx="60" cy="60" r="50" stroke="#e5e7eb" stroke-width="12" fill="none"/>
+          <circle id="class9Circle" cx="60" cy="60" r="50" stroke="#ef4444" stroke-width="12" fill="none"
+            stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round"/>
+        </svg>
+        <div class="progress-text" id="class9Text">0%</div>
+      </div>
+      <div class="chapter-info" id="class9Info">0 completed & 0 uncompleted</div>
+    </div>
+
+    <!-- Class 10 -->
+    <div class="class-block">
+      <h2>Class 10</h2>
+      <div class="circle-container">
+        <svg>
+          <circle cx="60" cy="60" r="50" stroke="#e5e7eb" stroke-width="12" fill="none"/>
+          <circle id="class10Circle" cx="60" cy="60" r="50" stroke="#6366f1" stroke-width="12" fill="none"
+            stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round"/>
+        </svg>
+        <div class="progress-text" id="class10Text">0%</div>
+      </div>
+      <div class="chapter-info" id="class10Info">0 completed & 0 uncompleted</div>
+    </div>
+
+    <!-- Class 11 -->
+    <div class="class-block">
+      <h2>Class 11</h2>
+      <div class="circle-container">
+        <svg>
+          <circle cx="60" cy="60" r="50" stroke="#e5e7eb" stroke-width="12" fill="none"/>
+          <circle id="class11Circle" cx="60" cy="60" r="50" stroke="#8b5cf6" stroke-width="12" fill="none"
+            stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round"/>
+        </svg>
+        <div class="progress-text" id="class11Text">0%</div>
+      </div>
+      <div class="chapter-info" id="class11Info">0 completed & 0 uncompleted</div>
+    </div>
+
+    <!-- Class 12 -->
+    <div class="class-block">
+      <h2>Class 12</h2>
+      <div class="circle-container">
+        <svg>
+          <circle cx="60" cy="60" r="50" stroke="#e5e7eb" stroke-width="12" fill="none"/>
+          <circle id="class12Circle" cx="60" cy="60" r="50" stroke="#14b8a6" stroke-width="12" fill="none"
+            stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round"/>
+        </svg>
+        <div class="progress-text" id="class12Text">0%</div>
+      </div>
+      <div class="chapter-info" id="class12Info">0 completed & 0 uncompleted</div>
+    </div>
+  </div>
+
+  <script>
+    function updateClassProgress(classKey, circleId, textId, infoId, total) {
+      let progress = JSON.parse(localStorage.getItem("progress") || "{}");
+      let done = 0;
+
+      if (progress[classKey]) {
+        for (let subject in progress[classKey]) {
+          done += Object.keys(progress[classKey][subject])
+                    .filter(ch => progress[classKey][subject][ch].done).length;
+        }
+      }
+
+      let percent = total > 0 ? Math.round((done / total) * 100) : 0;
+      let dashArray = 2 * Math.PI * 50;
+      let circle = document.getElementById(circleId);
+      circle.setAttribute("stroke-dasharray", dashArray);
+      circle.setAttribute("stroke-dashoffset", dashArray - (dashArray * percent / 100));
+      document.getElementById(textId).innerText = percent + "%";
+      document.getElementById(infoId).innerText = `${done} completed & ${total - done} uncompleted`;
+    }
+
+    function goBack() {
+      location.href = '../mainpage.html'; // change to history.back() if you prefer
+    }
+
+    // Example totals: Class 6 has 14 + 16 = 30 chapters
+    updateClassProgress("class6", "class6Circle", "class6Text", "class6Info", 30);
+
+    updateClassProgress("class7", "class7Circle", "class7Text", "class7Info", 0);
+    updateClassProgress("class8", "class8Circle", "class8Text", "class8Info", 0);
+    updateClassProgress("class9", "class9Circle", "class9Text", "class9Info", 0);
+    updateClassProgress("class10", "class10Circle", "class10Text", "class10Info", 0);
+    updateClassProgress("class11", "class11Circle", "class11Text", "class11Info", 0);
+    updateClassProgress("class12", "class12Circle", "class12Text", "class12Info", 0);
+  </script>
+</body>
+</html>

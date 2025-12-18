@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Badge Collection</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #eef2f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  .badge-container {
+    text-align: center;
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 600px;
+  }
+
+  .badge-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .badge-list img {
+    width: 100px;
+    height: 100px;
+    transition: transform 0.5s ease;
+  }
+
+  .points {
+    font-size: 20px;
+    color: #008060;
+    margin-top: 10px;
+    font-weight: bold;
+  }
+
+  .back-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 20px;
+    background: #008060;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  .back-btn:hover {
+    background: #006648;
+    transform: scale(1.05);
+  }
+</style>
+</head>
+<body>
+
+<div class="badge-container">
+  <h1>🏅 Your Badges</h1>
+  <div class="points" id="pointsDisplay">Points: 0</div>
+  <div class="badge-list" id="badgeList"></div>
+  <a href="mainpage.html" class="back-btn">⬅ Back to Main Page</a>
+</div>
+
+<script>
+const badgeListEl = document.getElementById("badgeList");
+const pointsDisplay = document.getElementById("pointsDisplay");
+
+// Badge images (order matters, last one is legendary)
+const badgeImages = [
+  "badges/bronze.png",
+  "badges/silver-2.png",
+  "badges/silver.png",
+  "badges/gold-2.png",
+  "badges/gold.png",
+  "badges/platinum-3.png",
+  "badges/platinum-2.png",
+  "badges/platinum.png",
+  "badges/diamond.png",
+  "badges/diamond-2.png",
+  "badges/diamond-3.png",
+  "badges/diamond-4.png",
+  "badges/legendary.png"
+];
+
+// Load or initialize earned badges
+let earnedBadges = JSON.parse(localStorage.getItem("earnedBadges")) || [];
+
+function updateBadges() {
+  const points = parseInt(localStorage.getItem("points")) || 0;
+  pointsDisplay.textContent = `Points: ${points}`;
+
+  // Calculate how many badges should exist based on 100 points each
+  let totalBadges = Math.floor(points / 100);
+
+  // Cap badges so it never goes beyond legendary
+  if (totalBadges > badgeImages.length) {
+    totalBadges = badgeImages.length;
+  }
+
+  // Add new badges if needed
+  while (earnedBadges.length < totalBadges) {
+    const imgSrc = badgeImages[earnedBadges.length];
+    earnedBadges.push(imgSrc);
+  }
+
+  // Save updated badges
+  localStorage.setItem("earnedBadges", JSON.stringify(earnedBadges));
+
+  // Render badges
+  badgeListEl.innerHTML = '';
+  earnedBadges.forEach((src) => {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Badge";
+    badgeListEl.appendChild(img);
+  });
+}
+
+// Initial load
+updateBadges();
+
+// Live update if points change
+window.addEventListener("storage", (e) => {
+  if (e.key === "points") updateBadges();
+});
+</script>
+
+</body>
+</html>
+

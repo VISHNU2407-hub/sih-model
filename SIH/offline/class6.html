@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class 6 Subjects</title>
+  <style>
+     body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #e3f2fd, #f9f9f9);
+      color: #333;
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+
+    h1 {
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .back-btn:hover {
+      background-color: #45a049;
+    }
+
+    .subjects-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 250px;
+    }
+
+    .subject-card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px 20px;
+      border-radius: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      color: #eae611;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+
+    .subject-card:hover {
+      transform: translateX(10px);
+      background: rgba(160, 67, 67, 0.25);
+      box-shadow: 0 8px 12px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Back Button -->
+  <a href="notes.html" class="back-btn">Back to Classes</a>
+
+  <h1>Class 6 Subjects</h1>
+
+  <div class="subjects-container">
+    <a href="class6-maths.html" class="subject-card">Maths</a>
+    <a href="class6-science.html" class="subject-card">Science</a>
+  </div>
+
+</body>
+</html>

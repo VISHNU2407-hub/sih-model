@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Page with Leaderboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+    }
+    header {
+      background: #fff;
+      padding: 15px 25px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 { font-size: 20px; color: #008060; margin: 0; }
+    .container { display: flex; padding: 20px; gap: 20px; }
+    .video-section {
+      flex: 2; background: #fff; padding: 15px; border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .video-section iframe { width: 100%; height: 400px; border-radius: 8px; border: none; }
+    .complete-btn {
+      margin-top: 10px; padding: 10px 15px; background: #008060;
+      color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;
+    }
+    .complete-btn:hover { background: #006c50; }
+    .contents {
+      flex: 1; background: #fff; padding: 15px; border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .section { margin-bottom: 10px; }
+    .section-title {
+      background: #e3e7ea; padding: 10px; border-radius: 6px;
+      cursor: pointer; display: flex; justify-content: space-between;
+      align-items: center; font-weight: bold;
+    }
+    .section-title:hover { background: #d6dadf; }
+    .section-content { display: none; margin-top: 5px; }
+    .content-item {
+      background: #f4f6f8; padding: 8px; border-radius: 6px;
+      margin-bottom: 6px; display: flex; justify-content: space-between;
+      align-items: center; font-size: 14px; cursor: pointer;
+    }
+    .content-item:hover { background: #e9edef; }
+    .checked { color: green; font-weight: bold; }
+    .leaderboard {
+      margin-top: 20px; background: #fff; padding: 15px;
+      border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .leaderboard h2 { font-size: 18px; margin-bottom: 10px; }
+    .points { font-size: 16px; color: #008060; font-weight: bold; }
+    .arrow { transition: transform 0.3s ease; }
+    .arrow.open { transform: rotate(90deg); }
+
+    /* Navbar styling */
+    .navbar {
+      background-color: black;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: center; /* Center the buttons */
+      gap: 15px;
+    }
+
+    .navbar button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: white;
+      color: #008060;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .navbar button:hover {
+      background-color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Knowing the Numbers</h1>
+    <div class="navbar">
+      <button onclick="location.href='6.html'">Home</button>
+      <button onclick="location.href='class6-maths-chapter-1.html'">Take Quiz</button>
+      <button onclick="location.href='knownume.html'">English</button>
+      <button onclick="location.href='knownumt.html'">Telugu</button>
+      <button onclick="location.href='knownumh.html'">Hindi</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Left: Video -->
+    <div class="video-section">
+      <iframe id="courseVideo" src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1" allowfullscreen></iframe>
+      <button class="complete-btn" id="completeBtn">✅ Mark as Complete</button>
+    </div>
+
+    <!-- Right: Contents -->
+    <div class="contents">
+      <div class="section">
+        <div class="section-title">
+          <span>Course Contents</span>
+          <span class="arrow">▶</span>
+        </div>
+        <div class="section-content">
+          <div class="content-item" data-video="https://youtu.be/tFNoEHnxPvM" data-start="5" data-end="30"><span>Comparing two numbers</span></div>
+          <div class="content-item" data-video="https://youtu.be/CpcCyq9aBQQ?si=ys1LFzTN_pKg8SRr" data-start="15" data-end="60"><span>Order of numbers</span></div>
+          <div class="content-item" data-video="https://youtu.be/Ju3kQjmcH5g?si=WpV8EGIyNE0UnBLR" data-start="20" data-end="80"><span>Place value</span></div>
+          <div class="content-item" data-video="https://youtu.be/2487XJmvXDU?si=vI2GFM5bgj5sXeqV" data-start="0" data-end="40"><span>Reading and writing numbers</span></div>
+          <div class="content-item" data-video="https://youtu.be/-NCphKgoE3M?si=bZbcXF9VG5D2EeUP" data-start="10" data-end="50"><span>Indian System of Numeration</span></div>
+          <div class="content-item" data-video="https://youtu.be/jKo_NrYcAaA?si=dlWg2_JFIRk9Zlw0" data-start="5" data-end="70"><span>International System of Numeration</span></div>
+        </div>
+      </div>
+
+      <!-- Leaderboard -->
+      <div class="leaderboard">
+        <h2>🏆 Leaderboard</h2>
+        <p>Your Points: <span class="points" id="points">0</span></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const videoFrame = document.getElementById('courseVideo');
+    const completeBtn = document.getElementById('completeBtn');
+    const pointsDisplay = document.getElementById('points');
+
+    let currentVideo = "";
+    let points = 0;
+    let completedVideos = new Set();
+
+    // Convert any YouTube URL to embed with start & end
+    function normalizeYouTubeURL(url, start = 0, end = 0) {
+      try {
+        let id = "";
+        if (url.includes("youtu.be")) id = url.split("/").pop().split("?")[0];
+        else if (url.includes("watch?v=")) id = url.split("v=")[1].split("&")[0];
+        else if (url.includes("embed/")) id = url.split("embed/")[1].split("?")[0];
+        else return url;
+
+        let link = `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&start=${start}`;
+        if (end > 0) link += `&end=${end}`;
+        return link;
+      } catch (e) {
+        return url;
+      }
+    }
+
+    // Load saved progress
+    function loadProgress() {
+      const savedPoints = localStorage.getItem("points");
+      const savedVideos = JSON.parse(localStorage.getItem("completedVideos")) || [];
+      if (savedPoints) {
+        points = parseInt(savedPoints);
+        pointsDisplay.textContent = points;
+      }
+      completedVideos = new Set(savedVideos);
+      document.querySelectorAll('.content-item').forEach(item => {
+        const video = normalizeYouTubeURL(item.getAttribute('data-video'));
+        if (completedVideos.has(video)) {
+          item.innerHTML = item.innerHTML + " <span class='checked'>✔</span>";
+        }
+      });
+    }
+
+    function saveProgress() {
+      localStorage.setItem("points", points);
+      localStorage.setItem("completedVideos", JSON.stringify([...completedVideos]));
+    }
+
+    // Section toggle
+    document.querySelectorAll('.section-title').forEach(title => {
+      title.addEventListener('click', () => {
+        const content = title.nextElementSibling;
+        const arrow = title.querySelector('.arrow');
+        content.style.display = content.style.display === 'block' ? 'none' : 'block';
+        arrow.classList.toggle('open');
+      });
+    });
+
+    // Change video on click
+    document.querySelectorAll('.content-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const startTime = parseInt(item.getAttribute('data-start')) || 0;
+        const endTime = parseInt(item.getAttribute('data-end')) || 0;
+        const newVideo = normalizeYouTubeURL(item.getAttribute('data-video'), startTime, endTime);
+        videoFrame.src = newVideo;
+        currentVideo = newVideo;
+      });
+    });
+
+    // Mark as complete
+    completeBtn.addEventListener('click', () => {
+      if (!currentVideo) { alert("Please select a video first!"); return; }
+      if (completedVideos.has(currentVideo)) {
+        alert("✅ You already completed this video. No extra points!");
+      } else {
+        completedVideos.add(currentVideo);
+        points += 10;
+        pointsDisplay.textContent = points;
+        document.querySelectorAll('.content-item').forEach(item => {
+          const startTime = parseInt(item.getAttribute('data-start')) || 0;
+          const endTime = parseInt(item.getAttribute('data-end')) || 0;
+          if (normalizeYouTubeURL(item.getAttribute('data-video'), startTime, endTime) === currentVideo) {
+            item.innerHTML = item.innerHTML + " <span class='checked'>✔</span>";
+          }
+        });
+        saveProgress();
+        alert("🎉 Video marked as complete! You earned 10 points.");
+      }
+    });
+
+    loadProgress();
+  </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Leaderboard</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #eef2f7;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  .leaderboard {
+    max-width: 700px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    background: #fff;
+  }
+
+  .category {
+    border-bottom: 1px solid #ddd;
+  }
+
+  .category-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background: linear-gradient(90deg, #007bff, #00d4ff);
+    color: #fff;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.3s;
+  }
+
+  .category-header:hover {
+    background: linear-gradient(90deg, #0056b3, #00bcd4);
+  }
+
+  .arrow {
+    transition: transform 0.3s;
+  }
+
+  .category-header.collapsed .arrow {
+    transform: rotate(-90deg);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0 20px 15px 20px;
+    margin: 0;
+    display: block;
+  }
+
+  li {
+    background: #f5f6fa;
+    margin: 6px 0;
+    padding: 12px 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+    transition: all 0.5s ease;
+  }
+
+  li:hover {
+    background: #dceefc;
+  }
+
+  .you {
+    font-weight: bold;
+    color: #ff6b6b;
+    transition: all 0.5s ease;
+  }
+
+  .points-display {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 18px;
+    color: #008060;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>🏆 Leaderboard</h1>
+<p class="points-display">Your Points: <span id="userPoints">0</span></p>
+
+<div class="leaderboard" id="leaderboard"></div>
+
+<script>
+const leaderboard = document.getElementById("leaderboard");
+const userPointsEl = document.getElementById("userPoints");
+
+// Initial players
+let players = [
+  { name: "Player1", points: 20 },
+  { name: "Player2", points: 50 },
+  { name: "Player3", points: 70 },
+  { name: "Player4", points: 90 },
+
+  { name: "Player5", points: 120 },
+  { name: "Player6", points: 150 },
+  { name: "Player7", points: 200 },
+  { name: "Player8", points: 280 },
+
+  { name: "Player9", points: 320 },
+  { name: "Player10", points: 350 },
+  { name: "Player11", points: 400 },
+  { name: "Player12", points: 480 },
+
+  { name: "Player13", points: 520 },
+  { name: "Player14", points: 600 },
+  { name: "Player15", points: 700 },
+  { name: "Player16", points: 780 },
+
+  { name: "Player17", points: 820 },
+  { name: "Player18", points: 900 },
+  { name: "Player19", points: 1000 },
+  { name: "Player20", points: 1150 },
+
+  { name: "Player21", points: 1250 },
+  { name: "Player22", points: 1300 },
+  { name: "Player23", points: 1400 },
+  { name: "Player24", points: 1600 },
+
+  { name: "You", points: 0 }
+];
+
+const categories = [
+  { name: "Legendary", min: 1200, max: Infinity },
+  { name: "Diamond", min: 800, max: 1200 },
+  { name: "Platinum", min: 500, max: 800 },
+  { name: "Gold", min: 300, max: 500 },
+  { name: "Silver", min: 100, max: 300 },
+  { name: "Bronze", min: 0, max: 100 }
+];
+
+// Render leaderboard
+function renderLeaderboard() {
+  leaderboard.innerHTML = "";
+  const userPoints = parseInt(localStorage.getItem("points")) || 0;
+  userPointsEl.textContent = userPoints;
+
+  // Update "You"
+  players = players.map(p => p.name === "You" ? { ...p, points: userPoints } : p);
+
+  categories.forEach(cat => {
+    const categoryDiv = document.createElement("div");
+    categoryDiv.classList.add("category");
+
+    const header = document.createElement("div");
+    header.classList.add("category-header");
+    header.innerHTML = `<span>${cat.name} (${cat.min}-${cat.max === Infinity ? '+' : cat.max})</span><span class="arrow">&#9660;</span>`;
+    categoryDiv.appendChild(header);
+
+    const ul = document.createElement("ul");
+
+    // Filter & sort players descending
+    const catPlayers = players
+      .filter(p => p.points >= cat.min && p.points < cat.max)
+      .sort((a,b) => b.points - a.points);
+
+    catPlayers.forEach(p => {
+      const li = document.createElement("li");
+      li.textContent = `${p.name} - ${p.points}`;
+      if(p.name === "You") li.classList.add("you");
+      ul.appendChild(li);
+    });
+
+    categoryDiv.appendChild(ul);
+    leaderboard.appendChild(categoryDiv);
+
+    // Collapse toggle
+    header.addEventListener("click", () => {
+      if(ul.style.display === "none") {
+        ul.style.display = "block";
+        header.classList.remove("collapsed");
+      } else {
+        ul.style.display = "none";
+        header.classList.add("collapsed");
+      }
+    });
+  });
+}
+
+// Initial render
+renderLeaderboard();
+
+// Live update + animate "You" moving
+window.addEventListener("storage", (e) => {
+  if(e.key === "points") {
+    renderLeaderboard();
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Balloon Pop Game</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: skyblue;
+      font-family: Comic Sans MS, cursive, sans-serif;
+      text-align: center;
+    }
+    #scoreboard {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+      font-weight: bold;
+      color: #2d3436;
+      background: #ffeaa7;
+      padding: 8px 20px;
+      border-radius: 15px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+      display: none;
+    }
+    .balloon {
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      position: absolute;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 20px;
+      background: gray;
+      border-radius: 5px;
+    }
+    #overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-size: 2em;
+    }
+    #overlay button {
+      margin-top: 20px;
+      padding: 10px 25px;
+      font-size: 1em;
+      background: #55efc4;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    #overlay button:hover {
+      background: #00cec9;
+    }
+    #continueBtn {
+      background: #fab1a0;
+    }
+    #continueBtn:hover {
+      background: #e17055;
+    }
+  </style>
+</head>
+<body>
+  <div id="scoreboard">🎯 Score: 0 | ⏳ Time: 10</div>
+  <div id="overlay">
+    <div id="message">🎈 Balloon Pop Game 🎈</div>
+    <button id="startBtn">▶️ Play Game</button>
+  </div>
+
+  <script>
+    let score, timeLeft, gameInterval, timerInterval;
+    const overlay = document.getElementById("overlay");
+    const startBtn = document.getElementById("startBtn");
+    const scoreboard = document.getElementById("scoreboard");
+
+    // Check if game already played
+    if(localStorage.getItem('balloonGamePlayed') === 'true'){
+      overlay.innerHTML = `<div style="font-size:1.5em;">⚠️ You already played this game!</div>
+                           <button id="continueBtn">➡️ Continue Learning</button>`;
+      document.getElementById("continueBtn").onclick = () => {
+        window.location.href = "../knownume.html"; // redirect
+      };
+    }
+
+    function startGame() {
+      score = 0;
+      timeLeft = 10;
+      scoreboard.style.display = "block";
+      scoreboard.innerText = `🎯 Score: ${score} | ⏳ Time: ${timeLeft}`;
+      overlay.style.display = "none";
+
+      gameInterval = setInterval(createBalloon, 1000);
+      timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      const colors = ["red", "blue", "green", "yellow", "purple", "pink", "orange"];
+      balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+      balloon.style.left = Math.random() * (window.innerWidth - 60) + "px";
+      balloon.style.bottom = "0px";
+      document.body.appendChild(balloon);
+
+      let float = setInterval(() => {
+        let bottom = parseInt(balloon.style.bottom);
+        if (bottom > window.innerHeight) {
+          balloon.remove();
+          clearInterval(float);
+        } else {
+          balloon.style.bottom = bottom + 3 + "px";
+        }
+      }, 30);
+
+      balloon.addEventListener("click", () => {
+        score++;
+        scoreboard.innerText = `🎯 Score: ${score} | ⏳ Time: ${timeLeft}`;
+        balloon.remove();
+        clearInterval(float);
+      });
+    }
+
+    function updateTimer() {
+      timeLeft--;
+      scoreboard.innerText = `🎯 Score: ${score} | ⏳ Time: ${timeLeft}`;
+      if (timeLeft <= 0) endGame();
+    }
+
+    function endGame() {
+      clearInterval(gameInterval);
+      clearInterval(timerInterval);
+      document.querySelectorAll(".balloon").forEach(b => b.remove());
+
+      overlay.style.display = "flex";
+      overlay.innerHTML = `⏰ Time's Up!<br>🎉 Final Score: ${score}<br>
+      <button id="replayBtn">🔄 Play Again</button>
+      <button id="continueBtn">➡️ Continue Learning</button>`;
+
+      // Replay button locks game and redirects
+      document.getElementById("replayBtn").onclick = () => {
+        localStorage.setItem('balloonGamePlayed', 'true');
+        window.location.href = "../knownume.html";
+      };
+
+      // Continue learning button
+      document.getElementById("continueBtn").onclick = () => {
+        window.location.href = "../knownume.html";
+      };
+    }
+
+    startBtn.addEventListener("click", startGame);
+  </script>
+</body>
+</html>

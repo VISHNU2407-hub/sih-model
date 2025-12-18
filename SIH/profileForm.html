@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Profile</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      display: flex; justify-content: center; align-items: center;
+      height: 100vh; margin: 0;
+    }
+    .profile-form {
+      background: white; padding: 30px; border-radius: 12px;
+      box-shadow: 0px 6px 18px rgba(0,0,0,0.3);
+      width: 350px; animation: fadeIn 0.6s ease-in-out;
+    }
+    .profile-form h2 { text-align: center; margin-bottom: 20px; color: #333; }
+    .profile-form input {
+      width: 100%; padding: 10px; margin-bottom: 15px;
+      border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box;
+      font-size: 14px;
+    }
+    .profile-form button {
+      width: 100%; padding: 10px; border: none; border-radius: 6px;
+      background: linear-gradient(90deg, #2575fc, #6a11cb);
+      color: white; font-size: 16px; cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.3s ease;
+    }
+    .profile-form button:hover { transform: scale(1.05); opacity: 0.9; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <form class="profile-form" id="profileForm">
+    <h2>Create / Edit Profile</h2>
+    <input type="text" id="fullname" placeholder="Full Name" required>
+    <input type="text" id="email" placeholder="Email" required>
+    <input type="number" id="age" placeholder="Select Age" required>
+    <input type="number" id="class" placeholder="Select Class" required>
+    <input type="file" id="profilePic" accept="image/*">
+    <button type="submit">Save Profile</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('profileForm');
+    const oldData = JSON.parse(localStorage.getItem('profileData') || '{}');
+
+    // Pre-fill if profile exists
+    if(oldData.fullname) document.getElementById('fullname').value = oldData.fullname;
+    if(oldData.email) document.getElementById('email').value = oldData.email;
+    if(oldData.age) document.getElementById('age').value = oldData.age;
+    if(oldData.studentClass) document.getElementById('class').value = oldData.studentClass;
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const fullname = document.getElementById('fullname').value;
+      const email = document.getElementById('email').value;
+      const age = document.getElementById('age').value;
+      const studentClass = document.getElementById('class').value;
+      const file = document.getElementById('profilePic').files[0];
+
+      const saveData = (pic) => {
+        const profileData = {
+          fullname, email, age, studentClass,
+          profilePic: pic || oldData.profilePic || 'default.png'
+        };
+        localStorage.setItem('profileData', JSON.stringify(profileData));
+        // Trigger update immediately
+        window.dispatchEvent(new StorageEvent('storage', { key: 'profileData' }));
+        alert('Profile saved!');
+        window.location.href = 'mainpage.html';
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => saveData(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        saveData(); // keep old pic if not changed
+      }
+    });
+  </script>
+</body>
+</html>

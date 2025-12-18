@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logout Page</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg,#1f2937,#0f1724);
+      color: #fff;
+      margin: 0;
+    }
+    .container {
+      text-align: center;
+      padding: 30px 40px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      animation: fadeIn 1s ease forwards;
+    }
+    h2 { margin-bottom: 12px; }
+    p { margin-bottom: 20px; font-size: 16px; }
+    .btn {
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 0 10px;
+      transition: 0.3s;
+    }
+    .btn-yes { background-color: #e74c3c; color: white; }
+    .btn-yes:hover { background-color: #c0392b; }
+    .btn-no { background-color: #6b7280; color: white; }
+    .btn-no:hover { background-color: #4b5563; }
+
+    .countdown {
+      font-size: 18px;
+      font-weight: bold;
+      color: #3b82f6;
+      margin-top: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity:0; transform: translateY(-20px);}
+      to { opacity:1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Are you sure you want to log out?</h2>
+    <p>All your stored data will be deleted.</p>
+    <div>
+      <button class="btn btn-yes" onclick="confirmLogout()">Yes, Log Out</button>
+      <button class="btn btn-no" onclick="cancelLogout()">No, Go Back</button>
+    </div>
+    <p class="countdown" id="countdown" style="display:none;">Redirecting in 3 seconds...</p>
+  </div>
+
+  <script>
+    function confirmLogout() {
+      // Clear data
+      localStorage.clear();
+      sessionStorage.clear();
+      document.cookie.split(";").forEach(function(c) {
+        document.cookie = c.replace(/^ +/, "")
+          .replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");
+      });
+
+      // Show countdown
+      document.getElementById('countdown').style.display = 'block';
+      
+      // Countdown timer and redirect
+      let count = 3;
+      const countdownElem = document.getElementById('countdown');
+      countdownElem.textContent = "Redirecting in " + count + " seconds...";
+      const interval = setInterval(() => {
+        count--;
+        countdownElem.textContent = "Redirecting in " + count + " seconds...";
+        if(count === 0){
+          clearInterval(interval);
+          window.location.href = "login.html"; // replace with your login page
+        }
+      }, 1000);
+    }
+
+    function cancelLogout() {
+      // Redirect back to main page
+      window.location.href = "mainpage.html"; 
+    }
+  </script>
+</body>
+</html>

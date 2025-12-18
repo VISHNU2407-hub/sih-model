@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class 6 – Food: Where Does It Come From? Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #006699;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #006699;
+    }
+    .question {
+      margin-bottom: 20px;
+      padding: 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      background: #f4f6f8;
+    }
+    .question h3 {
+      margin: 0 0 10px;
+      color: #333;
+    }
+    .option {
+      display: block;
+      margin: 5px 0;
+    }
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 25px;
+      font-size: 16px;
+      background: #006699;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #004d66;
+    }
+    .result {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .correct {
+      background: #d4edda;
+    }
+    .incorrect {
+      background: #f8d7da;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Quiz – Food: Where Does It Come From? (Class 6 Science – Chapter 1)</h1>
+  </header>
+
+  <div class="container">
+    <form id="quizForm">
+      <!-- Q1 -->
+      <div class="question" id="q1">
+        <h3>1. The main sources of our food are:</h3>
+        <label class="option"><input type="radio" name="q1" value="plants_animals"> Plants and Animals</label>
+        <label class="option"><input type="radio" name="q1" value="water_air"> Water and Air</label>
+        <label class="option"><input type="radio" name="q1" value="soil_sunlight"> Soil and Sunlight</label>
+      </div>
+      <!-- Q2 -->
+      <div class="question" id="q2">
+        <h3>2. Which of the following is NOT a source of food from plants?</h3>
+        <label class="option"><input type="radio" name="q2" value="pulses"> Pulses</label>
+        <label class="option"><input type="radio" name="q2" value="spices"> Spices</label>
+        <label class="option"><input type="radio" name="q2" value="milk"> Milk</label>
+      </div>
+      <!-- Q3 -->
+      <div class="question" id="q3">
+        <h3>3. Animals that eat only plants are called:</h3>
+        <label class="option"><input type="radio" name="q3" value="carnivores"> Carnivores</label>
+        <label class="option"><input type="radio" name="q3" value="herbivores"> Herbivores</label>
+        <label class="option"><input type="radio" name="q3" value="omnivores"> Omnivores</label>
+      </div>
+      <!-- Q4 -->
+      <div class="question" id="q4">
+        <h3>4. A lion is an example of:</h3>
+        <label class="option"><input type="radio" name="q4" value="omnivore"> Omnivore</label>
+        <label class="option"><input type="radio" name="q4" value="carnivore"> Carnivore</label>
+        <label class="option"><input type="radio" name="q4" value="herbivore"> Herbivore</label>
+      </div>
+      <!-- Q5 -->
+      <div class="question" id="q5">
+        <h3>5. Which of these is an omnivore?</h3>
+        <label class="option"><input type="radio" name="q5" value="cow"> Cow</label>
+        <label class="option"><input type="radio" name="q5" value="dog"> Dog</label>
+        <label class="option"><input type="radio" name="q5" value="tiger"> Tiger</label>
+      </div>
+      <!-- Q6 -->
+      <div class="question" id="q6">
+        <h3>6. Which animal gives us honey?</h3>
+        <label class="option"><input type="radio" name="q6" value="bee"> Bee</label>
+        <label class="option"><input type="radio" name="q6" value="cow"> Cow</label>
+        <label class="option"><input type="radio" name="q6" value="goat"> Goat</label>
+      </div>
+      <!-- Q7 -->
+      <div class="question" id="q7">
+        <h3>7. Which of these is a scavenger?</h3>
+        <label class="option"><input type="radio" name="q7" value="vulture"> Vulture</label>
+        <label class="option"><input type="radio" name="q7" value="goat"> Goat</label>
+        <label class="option"><input type="radio" name="q7" value="lion"> Lion</label>
+      </div>
+      <!-- Q8 -->
+      <div class="question" id="q8">
+        <h3>8. Meat, milk, and eggs are obtained from:</h3>
+        <label class="option"><input type="radio" name="q8" value="plants"> Plants</label>
+        <label class="option"><input type="radio" name="q8" value="animals"> Animals</label>
+        <label class="option"><input type="radio" name="q8" value="soil"> Soil</label>
+      </div>
+      <!-- Q9 -->
+      <div class="question" id="q9">
+        <h3>9. Salt and water are examples of:</h3>
+        <label class="option"><input type="radio" name="q9" value="other_sources"> Other sources of food</label>
+        <label class="option"><input type="radio" name="q9" value="animal_sources"> Animal sources</label>
+        <label class="option"><input type="radio" name="q9" value="plant_sources"> Plant sources</label>
+      </div>
+      <!-- Q10 -->
+      <div class="question" id="q10">
+        <h3>10. Animals that eat both plants and animals are called:</h3>
+        <label class="option"><input type="radio" name="q10" value="carnivores"> Carnivores</label>
+        <label class="option"><input type="radio" name="q10" value="herbivores"> Herbivores</label>
+        <label class="option"><input type="radio" name="q10" value="omnivores"> Omnivores</label>
+      </div>
+
+      <button type="button" onclick="submitQuiz()">Submit Quiz</button>
+    </form>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const answers = {
+      q1: "plants_animals",
+      q2: "milk",
+      q3: "herbivores",
+      q4: "carnivore",
+      q5: "dog",
+      q6: "bee",
+      q7: "vulture",
+      q8: "animals",
+      q9: "other_sources",
+      q10: "omnivores"
+    };
+
+    function submitQuiz() {
+      let score = 0;
+      const total = Object.keys(answers).length;
+
+      for (let q in answers) {
+        const questionDiv = document.getElementById(q);
+        const selected = document.querySelector(`input[name="${q}"]:checked`);
+        
+        if (selected) {
+          if (selected.value === answers[q]) {
+            score++;
+            questionDiv.classList.add("correct");
+            questionDiv.classList.remove("incorrect");
+          } else {
+            questionDiv.classList.add("incorrect");
+            questionDiv.classList.remove("correct");
+          }
+        } else {
+          questionDiv.classList.add("incorrect");
+        }
+      }
+
+      document.getElementById("result").innerText = 
+        `You scored ${score} out of ${total}`;
+
+      // --- Save Progress ---
+      let progress = JSON.parse(localStorage.getItem("progress") || "{}");
+
+      if (!progress.class6) progress.class6 = {};
+      if (!progress.class6.science) progress.class6.science = {};
+
+      if (!progress.class6.science.ch1) {
+        progress.class6.science.ch1 = {};
+      }
+
+      progress.class6.science.ch1.done = true;
+      progress.class6.science.ch1.score = score;
+      progress.class6.science.ch1.total = total;
+
+      // --- Update Leaderboard Points ---
+      let currentPoints = parseInt(localStorage.getItem("points") || "0");
+      let quizPoints = score * 2;
+
+      // Only give points once
+      if (!progress.class6.science.ch1.pointsAdded) {
+        currentPoints += quizPoints;
+        progress.class6.science.ch1.pointsAdded = true; 
+        localStorage.setItem("points", currentPoints);
+      } else {
+        alert("⚠️ You already earned points for this chapter.");
+      }
+
+      localStorage.setItem("progress", JSON.stringify(progress));
+
+      // Redirect after 2 sec
+      setTimeout(() => {
+        window.location.href = "c-1e.html"; 
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
